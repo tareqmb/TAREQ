@@ -1,0 +1,58 @@
+{
+  "trials": 300,
+  "errors_per_trial": 3,
+  "seed": 2027,
+  "detection_rate_rule_covered_errors": 0.996,
+  "note": "plausible_typo is outside rule coverage on purpose: it shows what a person must still check.",
+  "per_type": {
+    "no_reliability": {
+      "caught": 100,
+      "planted": 100,
+      "rate": 1.0
+    },
+    "end_before_start": {
+      "caught": 96,
+      "planted": 96,
+      "rate": 1.0
+    },
+    "jump": {
+      "caught": 95,
+      "planted": 95,
+      "rate": 1.0
+    },
+    "missing_submitted": {
+      "caught": 102,
+      "planted": 102,
+      "rate": 1.0
+    },
+    "estimate": {
+      "caught": 111,
+      "planted": 111,
+      "rate": 1.0
+    },
+    "negative": {
+      "caught": 91,
+      "planted": 91,
+      "rate": 1.0
+    },
+    "conflict": {
+      "caught": 91,
+      "planted": 94,
+      "rate": 0.968
+    },
+    "part_whole": {
+      "caught": 93,
+      "planted": 93,
+      "rate": 1.0
+    },
+    "plausible_typo": {
+      "caught": 25,
+      "planted": 118,
+      "rate": 0.212
+    }
+  },
+  "flagged_rows": 1071,
+  "false_alarms": 26,
+  "false_alarm_share": 0.024,
+  "check_ms_avg": 0.12
+}
