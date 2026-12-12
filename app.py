@@ -181,9 +181,11 @@ st.markdown(res["summary"]["en"])
 st.markdown(f'<div dir="rtl" style="text-align:right">{res["summary"]["ar"]}</div>', unsafe_allow_html=True)
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Approved actions", len(res["approved"]))
-m2.metric("Run time", f"{res['total_ms'] / 1000:.1f} s")
+m2.metric("Agent time", f"{res.get('agent_ms', res['total_ms']) / 1000:.1f} s")
 m3.metric("Model calls", res["llm_calls"])
 m4.metric("Model cost (paid-tier estimate)", f"${res['cost_usd']:.4f}")
+if res.get("review_s") is not None:
+    st.caption(f"Agent time counts only the agents' own work. Your review time ({res['review_s']:.0f} s) is not included.")
 st.download_button("Download report (Markdown)", res["markdown"], "rankings_expert_report.md")
 st.download_button("Download execution log (JSON)",
                    json.dumps(state["log"].entries, ensure_ascii=False, indent=2), "execution_log.json")

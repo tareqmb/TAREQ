@@ -57,6 +57,8 @@ def analyse(goal: str, source, llm: LLM) -> dict:
         h["detail"] = f"{len(risks)} risks ({sum(1 for r in risks if r['level'] == 'High')} high)"
 
     log.add("Main Agent", "Wait for human approval", "Stopped. A person must approve actions before the report is written.", "waiting")
+    import time as _t
+    log.analysis_done = _t.perf_counter()
     return {"goal": goal, "plan": plan, "data": data, "issues": issues, "headrooms": headrooms,
             "derived": derived, "recs": recs, "risks": risks, "elig": elig, "log": log}
 
@@ -65,6 +67,10 @@ def finalise(state: dict, approved_ids: list[str], llm: LLM, reviewer_role: str 
     log: RunLog = state["log"]
     approved = [r for r in state["recs"] if r["id"] in approved_ids]
     rejected = [r for r in state["recs"] if r["id"] not in approved_ids]
+    review_s = None
+    if getattr(log, "analysis_done", None) is not None:
+        import time as _t
+        review_s = round(_t.perf_counter() - log.analysis_done, 1)
     log.add("Human reviewer", "Approve actions",
             f"{reviewer_role or 'Reviewer'} approved {len(approved)} of {len(state['recs'])}: {', '.join(approved_ids) or 'none'}",
             "approved" if approved else "none approved")
@@ -83,4 +89,6 @@ def finalise(state: dict, approved_ids: list[str], llm: LLM, reviewer_role: str 
     return {"summary": summary, "markdown": md, "approved": approved, "rejected": rejected,
             "tokens_in": llm.input_tokens, "tokens_out": llm.output_tokens,
             "cost_usd": llm.cost_usd, "llm_calls": llm.calls, "model": llm.last_model,
-            "total_ms": log.total_ms}
+            "total_ms": log.total_ms,
+            "agent_ms": round(sum(e.get("ms", 0) or 0 for e in log.entries), 1),
+            "review_s": review_s}
